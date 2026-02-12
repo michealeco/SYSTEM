@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sangguniang Bayan ng Talisay - Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Admin Panel</h2>
+        <p id="userGreeting">Welcome, Admin!</p>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="#" class="menu-item active" data-page="users">
+          <span>👥</span> Manage Users
+        </a>
+        <a href="#" class="menu-item" data-page="logs">
+          <span>📋</span> Activity Logs
+        </a>
+        <a href="#" class="menu-item" data-page="settings">
+          <span>⚙️</span> Settings
+        </a>
+      </nav>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <!-- Users Management Page -->
+      <section id="usersPage" class="content-page active">
+        <div class="page-header">
+          <h1>User Management</h1>
+          <button id="addUserBtn" class="btn btn-primary">+ Add New User</button>
+        </div>
+
+        <!-- Create User Form -->
+        <div id="createUserForm" class="form-section hidden">
+          <h2>Create New User</h2>
+          <form id="userForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="newUsername">Username:</label>
+                <input type="text" id="newUsername" required placeholder="Enter username">
+              </div>
+              <div class="form-group">
+                <label for="newPassword">Password:</label>
+                <input type="password" id="newPassword" required placeholder="Enter password">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="newFullname">Full Name:</label>
+                <input type="text" id="newFullname" required placeholder="Enter full name">
+              </div>
+              <div class="form-group">
+                <label for="newRole">Role:</label>
+                <select id="newRole" required>
+                  <option value="user">User</option>
+                  <option value="staff">Staff</option>
+                  <option value="admin">Admin</option>
+                  <option value="super_admin">Super Admin</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-success">Create User</button>
+              <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+            <p id="formMessage" class="form-message"></p>
+          </form>
+        </div>
+
+        <!-- Users List -->
+        <div class="users-list-section">
+          <h2>All Users</h2>
+          <div id="usersList" class="users-table-wrapper">
+            <table class="users-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Username</th>
+                  <th>Full Name</th>
+                  <th>Role</th>
+                  <th>Created</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr>
+                  <td colspan="6" class="text-center">Loading users...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Activity Logs Page -->
+      <section id="logsPage" class="content-page">
+        <div class="page-header">
+          <h1>Activity Logs</h1>
+        </div>
+        <div class="logs-section">
+          <table class="logs-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody">
+              <tr>
+                <td colspan="4" class="text-center">Loading logs...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings Page -->
+      <section id="settingsPage" class="content-page">
+        <div class="page-header">
+          <h1>Settings</h1>
+        </div>
+        <div class="settings-section">
+          <h2>System Settings</h2>
+          <div class="setting-item">
+            <label>Application Name:</label>
+            <input type="text" value="Sanoguniang Bayan ng Talisay" disabled>
+          </div>
+          <div class="setting-item">
+            <label>Database Status:</label>
+            <p id="dbStatus">Active</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- User/Profile Page (for non-admin roles) -->
+      <section id="profilePage" class="content-page">
+        <div class="page-header">
+          <h1>My Profile</h1>
+        </div>
+        <div class="profile-section">
+          <div class="profile-card">
+            <h2>Personal Information</h2>
+            <div class="profile-info">
+              <div class="info-row">
+                <label>Full Name:</label>
+                <span id="profileFullname">-</span>
+              </div>
+              <div class="info-row">
+                <label>Username:</label>
+                <span id="profileUsername">-</span>
+              </div>
+              <div class="info-row">
+                <label>Role:</label>
+                <span id="profileRole">-</span>
+              </div>
+              <div class="info-row">
+                <label>Member Since:</label>
+                <span id="profileDate">-</span>
+              </div>
+              <div class="info-row">
+                <label>Account Status:</label>
+                <span id="profileStatus" class="status-badge status-active">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <h2>Change Password</h2>
+            <form id="changePasswordForm">
+              <div class="form-group">
+                <label for="currentPassword">Current Password:</label>
+                <input type="password" id="currentPassword" required placeholder="Enter current password">
+              </div>
+              <div class="form-group">
+                <label for="newPassword">New Password:</label>
+                <input type="password" id="newPassword" required placeholder="Enter new password (min 6 chars)">
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" required placeholder="Confirm new password">
+              </div>
+              <button type="submit" class="btn btn-success">Update Password</button>
+              <p id="passwordMessage" class="form-message"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="documentsPage" class="content-page">
+        <div class="page-header">
+          <h1>My Documents</h1>
+        </div>
+        <div class="documents-section">
+          <div class="empty-state">
+            <p>📄 No documents yet</p>
+            <p>Documents and files related to your account will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="requestsPage" class="content-page">
+        <div class="page-header">
+          <h1>My Requests</h1>
+        </div>
+        <div class="requests-section">
+          <div class="empty-state">
+            <p>📋 No active requests</p>
+            <p>Your submitted requests and their status will appear here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

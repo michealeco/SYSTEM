@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sangguniang Bayan ng Talisay - User Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>User Portal</h2>
+        <p id="userGreeting">Welcome, User!</p>
+      </div>
+      <nav class="sidebar-menu">
+        <a href="#" class="menu-item active" data-page="profile">
+          <span>👤</span> My Profile
+        </a>
+        <a href="#" class="menu-item" data-page="documents">
+          <span>📄</span> My Documents
+        </a>
+        <a href="#" class="menu-item" data-page="requests">
+          <span>📋</span> My Requests
+        </a>
+        <a href="#" class="menu-item" data-page="settings">
+          <span>⚙️</span> Settings
+        </a>
+      </nav>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+      <!-- Profile Page -->
+      <section id="profilePage" class="content-page active">
+        <div class="page-header">
+          <h1>My Profile</h1>
+        </div>
+        <div class="profile-section">
+          <div class="profile-card">
+            <h2>Personal Information</h2>
+            <div class="profile-info">
+              <div class="info-row">
+                <label>Full Name:</label>
+                <span id="profileFullname">-</span>
+              </div>
+              <div class="info-row">
+                <label>Username:</label>
+                <span id="profileUsername">-</span>
+              </div>
+              <div class="info-row">
+                <label>Role:</label>
+                <span id="profileRole">-</span>
+              </div>
+              <div class="info-row">
+                <label>Member Since:</label>
+                <span id="profileDate">-</span>
+              </div>
+              <div class="info-row">
+                <label>Account Status:</label>
+                <span id="profileStatus" class="status-badge status-active">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <h2>Change Password</h2>
+            <form id="changePasswordForm">
+              <div class="form-group">
+                <label for="currentPassword">Current Password:</label>
+                <input type="password" id="currentPassword" required placeholder="Enter current password">
+              </div>
+              <div class="form-group">
+                <label for="newPassword">New Password:</label>
+                <input type="password" id="newPassword" required placeholder="Enter new password (min 6 chars)">
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password:</label>
+                <input type="password" id="confirmPassword" required placeholder="Confirm new password">
+              </div>
+              <button type="submit" class="btn btn-success">Update Password</button>
+              <p id="passwordMessage" class="form-message"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Documents Page -->
+      <section id="documentsPage" class="content-page">
+        <div class="page-header">
+          <h1>My Documents</h1>
+        </div>
+        <div class="documents-section">
+          <div class="empty-state">
+            <p>📄 No documents yet</p>
+            <p>Documents and files related to your account will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Requests Page -->
+      <section id="requestsPage" class="content-page">
+        <div class="page-header">
+          <h1>My Requests</h1>
+        </div>
+        <div class="requests-section">
+          <div class="empty-state">
+            <p>📋 No active requests</p>
+            <p>Your submitted requests and their status will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Page -->
+      <section id="settingsPage" class="content-page">
+        <div class="page-header">
+          <h1>Settings</h1>
+        </div>
+        <div class="settings-section">
+          <h2>Account Settings</h2>
+          <div class="setting-item">
+            <label>Email Notifications:</label>
+            <input type="checkbox" id="emailNotifications" checked>
+            <span>Receive email updates</span>
+          </div>
+          <div class="setting-item">
+            <label>Two-Factor Authentication:</label>
+            <button class="btn btn-secondary">Enable 2FA</button>
+          </div>
+          <button class="btn btn-danger" id="deleteAccountBtn">Delete Account</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="user-dashboard.js"></script>
+</body>
+</html>
