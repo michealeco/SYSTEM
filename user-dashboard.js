@@ -43,18 +43,19 @@ function capitalizeRole(role) {
 }
 
 function setupEventListeners() {
-  // Sidebar navigation
-  document.querySelectorAll('.menu-item').forEach(item => {
-    item.addEventListener('click', (e) => {
-      e.preventDefault();
-      const page = item.dataset.page;
-      navigateToPage(page);
-      
-      // Update active state
-      document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-      item.classList.add('active');
-    });
-  });
+  // Sidebar navigation - use event delegation
+  const sidebarMenu = document.querySelector('.sidebar-menu');
+  if (sidebarMenu) {
+    sidebarMenu.removeEventListener('click', handleMenuClick);
+    sidebarMenu.addEventListener('click', handleMenuClick);
+  }
+
+  // Tab navigation - use event delegation
+  const tabsNav = document.querySelector('.tabs-nav');
+  if (tabsNav) {
+    tabsNav.removeEventListener('click', handleTabClick);
+    tabsNav.addEventListener('click', handleTabClick);
+  }
 
   // Logout button
   document.getElementById('logoutBtn').addEventListener('click', () => {
@@ -68,6 +69,43 @@ function setupEventListeners() {
   document.getElementById('deleteAccountBtn').addEventListener('click', handleDeleteAccount);
 }
 
+function handleMenuClick(e) {
+  const menuItem = e.target.closest('.menu-item');
+  if (!menuItem) return;
+  
+  e.preventDefault();
+  const page = menuItem.dataset.page;
+  navigateToPage(page);
+  
+  // Update active state
+  document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+  menuItem.classList.add('active');
+}
+
+function handleTabClick(e) {
+  const button = e.target.closest('.tab-button');
+  if (!button) return;
+  
+  const tabName = button.dataset.tab;
+  
+  // Hide all tabs
+  document.querySelectorAll('.tab-content').forEach(tab => {
+    tab.classList.remove('active');
+  });
+  
+  // Show selected tab
+  const tabElement = document.getElementById(tabName);
+  if (tabElement) {
+    tabElement.classList.add('active');
+  }
+  
+  // Update button states
+  document.querySelectorAll('.tab-button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  button.classList.add('active');
+}
+
 function navigateToPage(page) {
   // Hide all pages
   document.querySelectorAll('.content-page').forEach(p => p.classList.remove('active'));
@@ -76,6 +114,12 @@ function navigateToPage(page) {
   const pageElement = document.getElementById(page + 'Page');
   if (pageElement) {
     pageElement.classList.add('active');
+  } else {
+    console.warn(`Page ${page} not found, showing profile page instead`);
+    const profilePage = document.getElementById('profilePage');
+    if (profilePage) {
+      profilePage.classList.add('active');
+    }
   }
 }
 
@@ -88,6 +132,12 @@ async function handleChangePassword(e) {
   const message = document.getElementById('passwordMessage');
 
   // Validation
+  if (!currentPassword || currentPassword.length === 0) {
+    message.textContent = 'Current password is required';
+    message.className = 'form-message error';
+    return;
+  }
+
   if (newPassword.length < 6) {
     message.textContent = 'New password must be at least 6 characters';
     message.className = 'form-message error';

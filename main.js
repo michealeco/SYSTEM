@@ -46,12 +46,6 @@ const createDashboardWindow = (user) => {
   // Always use the centralized dashboard UI; it adapts by role
   dashboardWindow.loadFile('dashboard.html');
 
-  // Forward renderer console messages to main process for easier debugging
-  dashboardWindow.webContents.on('console-message', (event, level, message, line, sourceId) => {
-    console.log(`[Renderer:${windowId}] [level:${level}] ${message} (${sourceId}:${line})`);
-  });
-  dashboardWindow.webContents.openDevTools();
-
   dashboardWindow.webContents.on('did-finish-load', () => {
     console.log('[Main] Dashboard loaded, sending user data');
     dashboardWindow.webContents.send('set-user', user);

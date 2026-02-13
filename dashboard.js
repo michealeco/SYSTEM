@@ -100,16 +100,12 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function setupEventListeners() {
-  // Sidebar nav
-  document.querySelectorAll('.menu-item').forEach(item => {
-    item.addEventListener('click', e => {
-      e.preventDefault();
-      const page = item.dataset.page;
-      navigateToPage(page);
-      document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-      item.classList.add('active');
-    });
-  });
+  // Sidebar nav - use event delegation for dynamic menu items
+  const sidebarMenu = document.querySelector('.sidebar-menu');
+  if (sidebarMenu) {
+    sidebarMenu.removeEventListener('click', handleMenuClick);
+    sidebarMenu.addEventListener('click', handleMenuClick);
+  }
 
   // Add user
   const addBtn = document.getElementById('addUserBtn');
@@ -140,6 +136,19 @@ function setupEventListeners() {
       window.close();
     }
   });
+}
+
+function handleMenuClick(e) {
+  const menuItem = e.target.closest('.menu-item');
+  if (!menuItem) return;
+  
+  e.preventDefault();
+  const page = menuItem.dataset.page;
+  navigateToPage(page);
+  
+  // Update active state
+  document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+  menuItem.classList.add('active');
 }
 
 function navigateToPage(page) {
